@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>René Mbongolo - Services Professionnels</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2e7d32;
+            --secondary-color: #388e3c;
+            --accent-color: #c8e6c9;
+            --dark-green: #1b5e20;
+            --text-color: #333;
+            --light-text: #fff;
+            --background: #f9f9f9;
+            --card-shadow: 0 10px 20px rgba(0,0,0,0.12);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--background);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--light-text);
+            padding: 2rem 0;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        h1, h2, h3 {
+            margin-bottom: 1rem;
+        }
+        
+        .profile {
+            text-align: center;
+            padding: 3rem 0;
+            background: white;
+            border-radius: 10px;
+            margin-top: -50px;
+            box-shadow: var(--card-shadow);
+            position: relative;
+        }
+        
+        .profile-img-container {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 1.5rem;
+            border: 5px solid var(--accent-color);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .tagline {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background: var(--dark-green);
+            transform: translateY(-3px);
+        }
+        
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+        
+        .service-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark-green);
+        }
+        
+        .contact {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            border-radius: 10px;
+            margin: 3rem 0;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: white;
+            color: var(--primary-color);
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 1.5rem;
+            transition: all 0.3s ease;
+            border: 2px solid white;
+        }
+        
+        .btn:hover {
+            background: transparent;
+            color: white;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary-color);
+        }
+        
+        footer {
+            background: var(--dark-green);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .services {
+                grid-template-columns: 1fr;
+            }
+            
+            .profile {
+                margin-top: -30px;
+            }
+            
+            .profile-img-container {
+                width: 150px;
+                height: 150px;
+            }
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--dark-green);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--primary-color);
+            margin: 0.5rem auto;
+            border-radius: 2px;
+        }
+        
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+        
+        .skill-chip {
+            background: var(--accent-color);
+            color: var(--dark-green);
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <h1>Mbongolo Missobelet René Rock Julien</h1>
+            <p>Étudiant en Biologie | Entrepreneur | Développeur en devenir</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <section class="profile">
+            <div class="profile-img-container">
+                <img src="https://drive.google.com/thumbnail?id=1DoJcM3vItOZWo0SDaRE0rNzJCgfP7e26&sz=w1000" alt="Photo de René Mbongolo" class="profile-img">
+            </div>
+            <h2>À propos de moi</h2>
+            <p class="tagline">"Polyvalent, créatif et engagé, je mets mes compétences à votre service"</p>
+            <p>Je suis un jeune Congolais passionné par l'apprentissage et le développement personnel. Étudiant en biologie, j'ai également développé des compétences en design, en entrepreneuriat et en programmation. Mon engagement communautaire et mon expérience dans divers domaines me permettent de proposer des services de qualité.</p>
+            
+            <div class="skills">
+                <div class="skill-chip">Biologie</div>
+                <div class="skill-chip">Design Graphique</div>
+                <div class="skill-chip">Entrepreneuriat</div>
+                <div class="skill-chip">Python</div>
+                <div class="skill-chip">HTML/CSS</div>
+                <div class="skill-chip">Enseignement</div>
+            </div>
+            
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/julien-mbongolo-5a61b8374" class="social-link" target="_blank">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="mailto:julienmbongolo83@gmail.com" class="social-link">
+                    <i class="far fa-envelope"></i>
+                </a>
+                <a href="tel:+242069655206" class="social-link">
+                    <i class="fas fa-phone"></i>
+                </a>
+            </div>
+        </section>
+        
+        <h2 class="section-title">Mes Services</h2>
+        <div class="services">
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-paint-brush"></i>
+                </div>
+                <h3 class="service-title">Design Graphique</h3>
+                <p>Création de designs attractifs avec Canva pour vos supports de communication : prospectus, affiches, présentations, vidéos promotionnelles.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <h3 class="service-title">Rédaction de Documents</h3>
+                <p>Rédaction de CV, rapports, présentations PowerPoint, quiz et autres documents professionnels avec un design soigné.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <h3 class="service-title">Enseignement & Tutorat</h3>
+                <p>Cours particuliers pour élèves de primaire (CE2, CM1) dans toutes les matières, avec une approche pédagogique adaptée.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+                <h3 class="service-title">Initiation à l'Informatique</h3>
+                <p>Formation aux bases de la bureautique, de la saisie informatique et initiation au codage (HTML, Python).</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <h3 class="service-title">Conseil en Production Végétale</h3>
+                <p>Conseils pratiques pour la plantation de fleurs et légumes, et techniques de prévention des érosions.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-hashtag"></i>
+                </div>
+                <h3 class="service-title">Marketing Digital</h3>
+                <p>Gestion de campagnes promotionnelles sur les réseaux sociaux et stratégies de marketing pour petites entreprises.</p>
+            </div>
+        </div>
+        
+        <section class="contact">
+            <h2>Intéressé par mes services ?</h2>
+            <p>N'hésitez pas à me contacter pour discuter de vos besoins et obtenir un devis personnalisé.</p>
+            <div class="social-links">
+                <a href="mailto:julienmbongolo83@gmail.com" class="btn">
+                    <i class="far fa-envelope"></i> Envoyer un email
+                </a>
+                <a href="https://www.linkedin.com/in/julien-mbongolo-5a61b8374" class="btn btn-outline" target="_blank">
+                    <i class="fab fa-linkedin-in"></i> LinkedIn
+                </a>
+            </div>
+            <p style="margin-top: 1.5rem;">Téléphone: +242 06 965 52 06</p>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2023 René Mbongolo - Tous droits réservés</p>
+            <p>Brazzaville, Congo</p>
+        </div>
+    </footer>
+</body>
+</html>
